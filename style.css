@@ -1,0 +1,511 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main {
+    flex: 1;   /* allows main content to take remaining space */
+}
+
+body {
+    font-family: sans-serif;
+
+    background-image: url('./images/audi-e7x-electric-3840x2160-24822.jpeg'); 
+    background-size: cover;   
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 20px 40px;
+    position: relative;
+    color: white;
+}
+
+header h1 {
+    font-size: 32px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.center-nav {
+    font-family: 'Montserrat', sans-serif;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+}
+
+header a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+.right {
+     font-family: 'Montserrat', sans-serif;   
+}
+
+/* Hero Card Positioned Left */
+.hero-card {
+    position: absolute;
+    bottom: 150px;       
+    left: 50px;         
+    text-align: left;   
+    color: rgba(255, 255, 255, 0.968);      
+    background-color: rgba(0, 0, 0, 0.233); 
+    padding: 30px 40px; 
+    border-radius: 10px;
+    max-width: 400px;   
+}
+
+.hero-card h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.hero-card p {
+   font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Optional CTA Button */
+.hero-card .btn {
+    font-family: 'Montserrat', sans-serif;
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background-color: #111110;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-card .btn:hover {
+    background-color: #a522bd;
+}
+
+.about-section {
+    max-width: 900px;
+    margin: 350px auto 80px;   /* container moves down */
+    padding: 30px 40px;
+    background-color: rgba(0, 0, 0, 0.233);
+    border-radius: 10px;
+}
+.about-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #f9f5f5;
+    text-align: center;
+}
+
+.about-section p {
+    font-family: 'Montserrat', sans-serif;
+    max-width: 800px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #f9f5f5;
+}
+
+.about-page {
+    background-image: url('./images/mercedes-benz-3840x2160-24412.jpg'); /* put your about image here */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gallery-page{
+    background-image: url('./images/porsche-911-gt3-3840x2160-24426.jpg'); /* put your about image here */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gallery-section {
+    max-width: 1100px;
+    margin: 120px auto 80px;
+    padding: 40px;
+    background-color: rgba(0, 0, 0, 0.066);
+    border-radius: 12px;
+    
+}
+
+.gallery-section h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gearshop-page{
+    background-image: url('./images/mercedes-benz-3840x2160-24412.jpg');
+}
+.car-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.919);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Show modal when targeted */
+.car-modal:target {
+    display: flex;
+}
+
+/* White container inside modal */
+.car-container {
+    background-color: #fff;
+    display: flex;
+    max-width: 900px;
+    width: 90%;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-wrap: wrap; /* responsive on smaller screens */
+}
+
+/* Left image */
+.car-image {
+    flex: 1 1 400px;
+}
+
+.car-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Right description */
+.car-info {
+    flex: 1 1 400px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.car-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.car-info p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #080707;
+}
+
+/* Close button */
+.close-modal {
+    margin-top: 20px;
+    text-decoration: none;
+    color: #a22990;
+    font-weight: bold;
+}
+
+/* Contact Section */
+.contact-section {
+    max-width: 700px;
+    margin: 120px auto 80px;
+    padding: 40px;
+    background-color: rgba(244, 241, 241, 0);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #fffbfb;
+}
+
+.contact-section p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: #e3e0e0;
+    margin-bottom: 30px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #131313;
+    box-shadow: 0 0 5px rgba(28, 28, 28, 0.5);
+}
+
+.contact-form button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #141413;
+    color: #ebe7e7;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover {
+    background-color: #e322e6;
+    transform: translateY(-2px);
+}
+
+/* Optional: responsive */
+@media screen and (max-width: 768px) {
+    .contact-section {
+        margin: 100px 20px 60px;
+        padding: 30px;
+    }
+}
+
+/* ===== Responsive Adjustments ===== */
+
+/* Body and header remain mostly the same */
+@media screen and (max-width: 1024px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .center-nav {
+        position: static;
+        transform: none;
+        margin: 10px 0;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header a.right {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .hero-card {
+        max-width: 90%;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 20px;
+        font-size: 0.95rem;
+    }
+
+    .hero-card h1 {
+        font-size: 1.7rem;
+    }
+
+    .hero-card p {
+        font-size: 0.9rem;
+    }
+
+    .about-section,
+    .gallery-section,
+    .contact-section {
+        max-width: 90%;
+        margin: 100px auto 40px;
+        padding: 25px;
+    }
+}
+
+/* ===== Gallery & Gear Grid ===== */
+@media screen and (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* single column */
+        gap: 20px;
+    }
+
+    .gallery-card img {
+        height: auto;
+    }
+
+    .car-container {
+        flex-direction: column; /* modal stacks vertically */
+    }
+
+    .car-image, .car-info {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .car-info {
+        padding: 20px;
+    }
+}
+
+/* Footer */
+.site-footer {
+    background-color: rgba(0,0,0,0.15);
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-nav {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+    color: #a22990;
+}
+
+.social-icons {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #ab1e9a;
+}
+
+/* Responsive footer */
+@media screen and (max-width: 768px) {
+    .footer-nav {
+        gap: 15px;
+    }
+
+    .social-icons {
+        gap: 10px;
+    }
+}
+
+
+/* ===== Contact Form ===== */
+@media screen and (max-width: 768px) {
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+    }
+
+    .contact-form button {
+        font-size: 0.95rem;
+        padding: 10px 20px;
+    }
+}
+
+/* ===== Very small screens ===== */
+@media screen and (max-width: 480px) {
+    .hero-card {
+        font-size: 0.85rem;
+        padding: 15px;
+    }
+
+    .hero-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-card p {
+        font-size: 0.85rem;
+    }
+
+    .gallery-section h2,
+    .about-section h2,
+    .contact-section h2 {
+        font-size: 2rem;
+    }
+
+    .car-info h2 {
+        font-size: 1.7rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hero-card {
+        position: relative;       /* now it flows with content */
+        bottom: auto;             /* reset bottom */
+        left: auto;               /* reset left */
+        transform: none;
+        margin: 20px auto;        /* center horizontally */
+        max-width: 90%;
+        padding: 20px;
+    }
+}
